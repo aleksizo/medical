@@ -1,0 +1,56 @@
+package https.github.com.aleksizo.medical.git.medicalclinic;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+// Przyjmuje zapytania HTTP, woła serwis i oddaje wynik.
+// @RestController -> to, co zwracają metody, Spring automatycznie zamienia na JSON.
+// @RequestMapping("/patients") -> wspólny początek adresu dla wszystkich metod w tej klasie.
+@RestController
+@RequestMapping("/patients")
+@RequiredArgsConstructor
+public class PatientController {
+    private final PatientService patientService;
+
+    // Zwrocenie pelnej listy pacjentow w formacie json
+    @GetMapping
+    List<Patient> getAll() {
+        return patientService.findAll();
+    }
+
+    // {email} w adresie to zmienna część. @PathVariable wyciąga ją z adresu i wkłada do parametru "email"
+    // (nazwa parametru musi się zgadzać z nazwą w klamrach).
+    @GetMapping("/{email}")
+    Patient getByEmail(@PathVariable String email) {
+        return patientService.findByEmail(email);
+    }
+
+    // Dodanie nowego pacjenta.
+    // Dane pacjenta przychodzą jako JSON w treści (body) zapytania.
+    // @RequestBody Spring zamienia ten JSON na obiekt Patient (dopasowuje pola po nazwach).
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    Patient addPatient(@RequestBody Patient patient) {
+        return patientService.addPatient(patient);
+    }
+
+    // Usuwamy pacjenta po emailu.
+    @DeleteMapping("/{email}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deletePatient(@PathVariable String email) {
+        patientService.deleteByEmail(email);
+    }
+
+    // Edycja pacjenta.
+    // @PathVariable -> KTÓREGO pacjenta zmieniamy (email z adresu)
+    // @RequestBody  -> NA CO go zmieniamy (nowe dane z JSON-a)
+    // void + 204 No Content -> udało się, nic nie zwracamy
+    @PutMapping("/{email}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void updatePatient(@PathVariable String email, @RequestBody Patient patient) {
+        patientService.update(email, patient);
+    }
+}
