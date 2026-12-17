@@ -46,11 +46,14 @@ public class PatientController {
 
     // Edycja pacjenta.
     // @PathVariable -> KTÓREGO pacjenta zmieniamy (email z adresu)
-    // @RequestBody  -> NA CO go zmieniamy (nowe dane z JSON-a)
-    // void + 204 No Content -> udało się, nic nie zwracamy
-    @PutMapping("/{email}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void updatePatient(@PathVariable String email, @RequestBody Patient patient) {
-        patientService.update(email, patient);
+
+    }
+
+    @PatchMapping("/{email}/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void changePassword(@PathVariable String email, @RequestBody ChangePasswordCommand changePasswordCommand) {
+        patientService.changePassword(email, changePasswordCommand.password());
     }
 }

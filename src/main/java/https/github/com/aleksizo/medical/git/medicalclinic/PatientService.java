@@ -45,4 +45,10 @@ public class PatientService {
     public void update(String email, Patient newData) {
 
     }
+
+    public void changePassword(String email, String newPassword) {
+        Patient patient = findByEmail(email);
+        patient.setPassword(newPassword);
+        patientRepository.save(patient);
+    }
 }
