@@ -17,23 +17,23 @@ public class PatientController {
 
     // Zwrocenie pelnej listy pacjentow w formacie json
     @GetMapping
-    List<Patient> getAll() {
-        return patientService.findAll();
+    List<PatientDTO> getAll() {
+        return patientService.getAllPatients();
     }
 
     // {email} w adresie to zmienna część. @PathVariable wyciąga ją z adresu i wkłada do parametru "email"
     // (nazwa parametru musi się zgadzać z nazwą w klamrach).
-    @GetMapping("/{email}")
-    Patient getByEmail(@PathVariable String email) {
-        return patientService.findByEmail(email);
-    }
+//    @GetMapping("/{email}")
+//    PatientDTO getByEmail(@PathVariable String email) {
+//        return patientService.getPatientByEmail(email);
+//    }
 
     // Dodanie nowego pacjenta.
     // Dane pacjenta przychodzą jako JSON w treści (body) zapytania.
     // @RequestBody Spring zamienia ten JSON na obiekt Patient (dopasowuje pola po nazwach).
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    Patient addPatient(@RequestBody Patient patient) {
+    PatientDTO addPatient(@RequestBody Patient patient) {
         return patientService.addPatient(patient);
     }
 

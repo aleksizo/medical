@@ -13,11 +13,22 @@ public class PatientService {
     private final PatientRepository patientRepository;
 
     // wszyscy pacjenci
-    public List<Patient> findAll() {
-        return patientRepository.getPatients();
+    public List<PatientDTO> getAllPatients() {
+        return patientRepository.findAll().stream()
+                .map(this::toDto)
+                .toList();
     }
 
-    // jeden pacjent po emailu
+    private PatientDTO toDto(Patient p) {
+        return new PatientDTO(p.getEmail(), p.getFirstName(), p.getLastName());
+    }
+
+    // jeden pacjent po emailu, zwrócony jako DTO (bez hasła i innych wrażliwych pól)
+    public PatientDTO getPatientByEmail(String email) {
+        return toDto(findByEmail(email));
+    }
+
+    // jeden pacjent po emailu (pełny obiekt, używany wewnątrz serwisu)
     // Repozytorium zwraca Optional może być puste
     public Patient findByEmail(String email) {
         return patientRepository.findByEmail(email)
@@ -27,11 +38,11 @@ public class PatientService {
     //  dodanie nowego pacjenta.
     // Email identyfikuje pacjenta (po nim szukamy, usuwamy, edytujemy), więc musi być unikalny.
     // isPresent() zwraca true, jesli jest zwraca wyjatek.
-    public Patient addPatient(Patient patient) {
+    public PatientDTO addPatient(Patient patient) {
         if (patientRepository.findByEmail(patient.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Patient with this email exists");
         }
-        return patientRepository.save(patient);
+        return toDto(patientRepository.save(patient));
     }
 
     // usuwanie pacjenta po emailu
