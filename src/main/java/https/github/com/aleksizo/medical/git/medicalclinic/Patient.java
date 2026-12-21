@@ -1,7 +1,10 @@
-package https.github.com.aleksizo.medical.git.medicalclinic;
+package https.github.com.aleksizo.medical.
+        git.medicalclinic;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+
 import java.time.LocalDate;
 
 @Data

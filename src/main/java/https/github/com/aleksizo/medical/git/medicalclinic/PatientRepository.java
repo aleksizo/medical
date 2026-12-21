@@ -5,8 +5,10 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 
@@ -23,6 +25,10 @@ public class PatientRepository {
         patients.add(new Patient("piotr.wisniewski@mail.com", "haslo789", "GHI345678", "Piotr", "Wiśniewski", "502300400", LocalDate.of(1978, 11, 5)));
         patients.add(new Patient("katarzyna.wojcik@mail.com", "haslo000", "JKL456789", "Katarzyna", "Wójcik", "503400500", LocalDate.of(2000, 1, 30)));
         patients.add(new Patient("tomasz.kaminski@mail.com", "haslo111", "MNO567890", "Tomasz", "Kamiński", "504500600", LocalDate.of(1995, 9, 18)));
+    }
+
+    public List<Patient> findAll() {
+        return Collections.unmodifiableList(patients);
     }
 
     //Metoda zwracajaca pacjenta jako optional poniewaz , nie zawsze mozemy byc pewni ze zostanie on znaleziony
